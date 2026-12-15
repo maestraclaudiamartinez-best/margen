@@ -93,6 +93,9 @@ article .body p{font-size:18px;line-height:1.65;margin:0 0 1.2em}
 .body h2{font-size:24px;font-weight:600;letter-spacing:-.01em;margin:1.8em 0 .6em}
 .body blockquote{margin:1.6em 0;padding:4px 0 4px 22px;border-left:3px solid var(--acc);font-size:22px;line-height:1.45;font-weight:500}
 .body figure{margin:2em 0}.body figure img{width:100%;border-radius:10px;display:block}.body figcaption{color:var(--mute);font-size:14px;margin-top:8px}
+.ed{display:block;border-top:3px solid var(--acc);border-bottom:1px solid var(--line);padding:28px 0 30px;margin:-24px 0 64px}
+.ed h2{font-size:clamp(26px,3.4vw,38px);line-height:1.1;letter-spacing:-.02em;margin:0 0 12px;font-weight:600;max-width:28ch}
+.ed p{font-size:18px;color:var(--mute);margin:0 0 12px;max-width:62ch}.ed:hover h2{color:var(--acc)}
 .refs{border-top:1px solid var(--ink);margin-top:40px;padding-top:18px}
 .refs h2{font-size:18px;margin:0 0 12px;font-weight:600}
 .refs p{font-size:15px!important;line-height:1.5!important;padding-left:2em;text-indent:-2em;margin:0 0 .7em!important;overflow-wrap:anywhere;color:var(--mute)}
@@ -337,6 +340,7 @@ const note='<p class="note">Textos originales de la Redacción de Margen, elabor
 const app=document.getElementById('app'),q=document.getElementById('q');
 const V={
 portada(){const f=A[0];return `<section class="hero">${plate(f)}<div><span class="kick">Destacado · ${TN[f.t]}</span><h1>${esc(f.ti)}</h1><p>${esc(f.s)}</p><a class="meta" href="#art-${f.id}">Leer artículo →</a></div></section>
+${(()=>{const e=A.find(x=>x.id=='urgencia');return e?`<a class="ed" href="#art-urgencia"><span class="kick">Editorial fundacional · ${esc(e.ed)}</span><h2>${esc(e.ti)}</h2><p>${esc(e.s)}</p><span class="meta">Por ${esc(e.au)} · ${e.m} min de lectura</span></a>`:''})()}
 <div class="h"><h2>Recientes</h2><small>${A.length} artículos</small></div><div class="grid">${A.slice(1,7).map(post).join('')}</div>
 <div class="h" style="margin-top:64px"><h2>Noticias</h2><a class="meta" href="#noticias">Ver todas →</a></div>${N.slice(0,3).map(nw).join('')}${note}`},
 temas(){return `<div class="h"><h1>Todas las disciplinas</h1><small>${T.length} disciplinas</small></div><div class="grid">${T.map(([k,n])=>`<a class="card" href="#tema-${k}"><span class="tile">${svg(k)}</span><h3>${n}</h3><p>${A.filter(a=>a.t==k).length} artículos</p></a>`).join('')}</div>
